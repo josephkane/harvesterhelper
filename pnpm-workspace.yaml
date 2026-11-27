@@ -1,0 +1,47 @@
+# Every dependency version lives here, pinned exactly (ST-7).
+# Packages refer to these with "catalog:". Change a version only in a story
+# that is explicitly about dependencies, and record the new pin in
+# specs/tech-stack.md in the same PR.
+
+packages:
+  - apps/*
+  - packages/*
+
+# A version must have been published for at least a day before pnpm installs it
+# (guards against compromised releases). This is pnpm's default since v11;
+# stated here so it's visible. Security patches that can't wait are listed by
+# exact version under minimumReleaseAgeExclude (ST-7).
+minimumReleaseAge: 1440
+
+# Adding a dependency must go through the catalog.
+catalogMode: strict
+
+catalog:
+  # Runtime libraries (pinned now, installed by the stories that use them)
+  "@hono/node-server": 2.1.11
+  "@hono/zod-validator": 0.9.1
+  "@tanstack/react-query": 5.108.4
+  "@tanstack/react-router": 1.170.46
+  better-auth: 1.7.28
+  drizzle-kit: 0.31.11
+  drizzle-orm: 0.45.4
+  hono: 4.13.21
+  nodemailer: 10.6.1
+  pg: 8.23.1
+  pg-boss: 12.39.0
+  pino: 10.4.0
+  react: 19.3.1
+  react-dom: 19.3.1
+  tailwindcss: 4.3.5
+  temporal-polyfill: 1.0.8
+  vite: 8.3.8
+  zod: 4.6.7
+
+  # Tooling
+  "@playwright/test": 1.65.1
+  "@types/node": 26.6.11
+  oxlint: 1.95.0
+  oxlint-tsgolint: 7.0.2008
+  prettier: 3.10.1
+  typescript: 7.0.2
+  vitest: 5.1.1

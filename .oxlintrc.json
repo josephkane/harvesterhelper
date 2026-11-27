@@ -1,0 +1,80 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import"],
+  "jsPlugins": ["./tools/oxlint-plugin/farm-rules.js"],
+  "ignorePatterns": ["node_modules", "dist"],
+  "rules": {
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "farm/no-role-name-comparison": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/src/domain/roles.ts"],
+      "rules": { "farm/no-role-name-comparison": "off" }
+    },
+    {
+      "files": ["**/packages/date-engine/**", "**/packages/planting-calculations/**"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "Date",
+            "message": "ST-4: no Date here; use Temporal.PlainDate and pass dates in."
+          },
+          { "name": "fetch", "message": "ST-4: no I/O in pure packages." },
+          { "name": "process", "message": "ST-4: no I/O or environment in pure packages." },
+          { "name": "setTimeout", "message": "ST-4: no clocks or timers in pure packages." },
+          { "name": "setInterval", "message": "ST-4: no clocks or timers in pure packages." },
+          { "name": "performance", "message": "ST-4: no clocks in pure packages." },
+          { "name": "crypto", "message": "ST-4: no randomness in pure packages." }
+        ],
+        "no-restricted-properties": [
+          "error",
+          {
+            "object": "Math",
+            "property": "random",
+            "message": "ST-4: no randomness in pure packages."
+          },
+          {
+            "object": "Temporal",
+            "property": "Now",
+            "message": "ST-4: no clock; pass today in as a parameter."
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/packages/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["hono", "hono/*", "@hono/*"],
+                "message": "ST-6: shared packages and domain code never import the HTTP framework."
+              },
+              {
+                "group": [
+                  "node:*",
+                  "fs",
+                  "path",
+                  "http",
+                  "https",
+                  "net",
+                  "child_process",
+                  "pg",
+                  "pg-boss",
+                  "drizzle-orm",
+                  "drizzle-orm/*"
+                ],
+                "message": "ST-4/ST-6: shared packages do no I/O; the API does it and passes values in."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+pnpm-lock.yaml
+# Markdown is left as written: Prettier re-pads whole tables on any edit,
+# which would bury one-cell spec changes in noisy diffs.
+*.md

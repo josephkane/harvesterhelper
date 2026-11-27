@@ -1,0 +1,30 @@
+# Local services (ST-16). Start with: docker compose up -d
+# Versions are pinned exactly; change them only in a dependency story (ST-7).
+services:
+  postgres:
+    image: postgres:18.7 # Postgres 18 everywhere (ST-15)
+    environment:
+      POSTGRES_USER: harvesterhelper
+      POSTGRES_PASSWORD: harvesterhelper # local development only
+      POSTGRES_DB: harvesterhelper
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U harvesterhelper -d harvesterhelper"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0 # catches every email sent locally and in tests (ST-19)
+    ports:
+      - "127.0.0.1:1025:1025" # SMTP
+      - "127.0.0.1:8025:8025" # web UI and API
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "1"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "1"
+
+volumes:
+  postgres-data:

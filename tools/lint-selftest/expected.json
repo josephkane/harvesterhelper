@@ -1,0 +1,23 @@
+{
+  "comment": "Each entry must be reported when Oxlint runs on fixtures/ (ST-4, ST-5, ST-6). Files under mustBeClean must report none of the listed rules.",
+  "mustReport": [
+    {
+      "file": "packages/date-engine/src/st4-impure.ts",
+      "rule": "no-restricted-globals",
+      "count": 4
+    },
+    {
+      "file": "packages/date-engine/src/st4-impure.ts",
+      "rule": "no-restricted-properties",
+      "count": 2
+    },
+    {
+      "file": "packages/planting-calculations/src/st4-io.ts",
+      "rule": "no-restricted-imports",
+      "count": 2
+    },
+    { "file": "packages/schemas/src/st6-http.ts", "rule": "no-restricted-imports", "count": 1 },
+    { "file": "apps/api/src/st5-role.ts", "rule": "no-role-name-comparison", "count": 2 }
+  ],
+  "mustBeClean": [{ "file": "apps/api/src/domain/roles.ts", "rule": "no-role-name-comparison" }]
+}
