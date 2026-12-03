@@ -10,7 +10,7 @@ Status: specs complete, building the harness. Nothing runs yet.
 
 ## Getting started
 
-Requires Node 26.13.1 (see `.node-version`; a version manager such as fnm or mise reads it), pnpm 12.23.0 (`npm i -g pnpm@12.23.0`; Node 25 and later no longer ship Corepack) and Docker.
+Requires Node 26.13.1 (see `.nvmrc`, which nvm and fnm read; CI reads it too), pnpm 12.23.0 (`npm i -g pnpm@12.23.0`; Node 25 and later no longer ship Corepack) and Docker.
 
 ```sh
 pnpm install
