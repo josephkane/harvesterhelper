@@ -20,7 +20,7 @@ Harvester Helper: a farm planning web app for market gardeners and small tractor
 
 | Command | What it does |
 |---|---|
-| `pnpm install` | Install dependencies (Node version in `.node-version`; pnpm version in `package.json`) |
+| `pnpm install` | Install dependencies (Node version in `.nvmrc`; pnpm version in `package.json`) |
 | `pnpm check` | Everything CI runs: format check, lint, lint self-test, typecheck, tests. Run before every push |
 | `pnpm format` | Format the code with Prettier (Markdown is left as written) |
 | `pnpm test` | Vitest; every test runs twice, on native and on polyfilled Temporal (ST-11) |
