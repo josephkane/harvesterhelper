@@ -61,4 +61,4 @@ Every field in `domain-model.md` has a **Purpose**, so that no field exists with
 | planting-calculations | Draft v1 (seed inventory removed, D-20) |
 | v1-scope | Draft v1; accounts invite-only (D-38); field photos on the Later list |
 | tech-stack | Stack and harness rules decided (D-31–D-44). OQ-9 to OQ-11 (vendors) deferred to the deployment story |
-| harness | Draft v1: loop shape decided (D-45); OQ-1 to OQ-7 are the remaining harness design topics |
+| harness | Draft v1: loop shape and definition of ready decided (D-45, D-46); OQ-2 to OQ-7 are the remaining harness design topics |
