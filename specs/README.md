@@ -10,6 +10,7 @@ These files are the source of truth for what the app does (D-43). Humans and age
 | `planting-calculations.md` | Rows, plant counts, seed and tray counts, expected stand. |
 | `v1-scope.md` | What's in V1, what's later, what's never. Roles and permissions. |
 | `tech-stack.md` | What the app is built with, each choice's status, and the harness rules that follow from it. (In the Project mirror: `claude/tech-stack.md`.) |
+| `harness.md` | The loop: how a story becomes merged code, who does each step, and where it stops for a human. (In the Project mirror: `claude/harness.md`.) |
 | `decisions.md` | Why things are the way they are. Read before proposing a change. |
 
 ## IDs
@@ -21,6 +22,7 @@ These files are the source of truth for what the app does (D-43). Humans and age
 | `DE-n` | date-engine | Requirements |
 | `PC-n` | planting-calculations | Requirements |
 | `ST-n` | tech-stack | Architecture and tooling rules |
+| `HR-n` | harness | Loop rules |
 | `D-n` | decisions | Decisions (the reasons behind requirements; not requirements themselves) |
 | `OQ-n` | each spec, numbered separately | Open questions. Not unique across files: cite as `<file> OQ-n` from another file |
 
@@ -59,3 +61,4 @@ Every field in `domain-model.md` has a **Purpose**, so that no field exists with
 | planting-calculations | Draft v1 (seed inventory removed, D-20) |
 | v1-scope | Draft v1; accounts invite-only (D-38); field photos on the Later list |
 | tech-stack | Stack and harness rules decided (D-31–D-44). OQ-9 to OQ-11 (vendors) deferred to the deployment story |
+| harness | Draft v1: loop shape decided (D-45); OQ-1 to OQ-7 are the remaining harness design topics |
