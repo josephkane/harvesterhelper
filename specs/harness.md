@@ -34,7 +34,7 @@ How a story becomes merged code: who does each step (you, the orchestrator, the 
  Done ◀──────────────────────────── (Shortcut's GitHub integration) ◀─────────────────── merge
                    remove the worktree, record the run
 
- At any point: an open question ──▶ the agent returns needs_owner (or gave_up); on that, or at a
+ At any point: an open question ──▶ the agent returns needsOwner (or gaveUp); on that, or at a
  bound, the orchestrator comments on the story, moves it to "Needs you", and stops
 ```
 
@@ -50,7 +50,7 @@ How a story becomes merged code: who does each step (you, the orchestrator, the 
   - **HR-3.7 Review.** Once CI is green, the reviewer reviews the PR (HR-5, HR-17) and returns a structured verdict (HR-18), which the orchestrator posts as a PR review. Findings go back to the implementer's session (HR-19), within HR-6's bounds.
   - **HR-3.8 Merge.** After approval the orchestrator marks the PR ready for review with a summary (the verdict, the number of rounds, anything unresolved) and moves the story to **In Review**. The owner reads it and merges (ST-23). Shortcut moves the story to Done when the PR merges.
   - **HR-3.9 Cleanup.** The worktree is removed, the merged branch is deleted, and the run is recorded (`OQ-7`).
-- **HR-4 Escalation.** When an agent meets an open question (`OQ-n`), or anything the specs don't decide, it stops and returns `needs_owner` with its question (HR-16, HR-18). It never guesses. The orchestrator writes the question as a comment on the story and moves the story to **Needs you**. It does the same, with a summary, when a bound in HR-6 is reached, and when the implementer returns `gave_up` (HR-16), using the handoff as the summary.
+- **HR-4 Escalation.** When an agent meets an open question (`OQ-n`), or anything the specs don't decide, it stops and returns `needsOwner` with its question (HR-16, HR-18). It never guesses. The orchestrator writes the question as a comment on the story and moves the story to **Needs you**. It does the same, with a summary, when a bound in HR-6 is reached, and when the implementer returns `gaveUp` (HR-16), using the handoff as the summary.
 - **HR-5 Two agents.** The implementer and the reviewer are different models, from different vendors (HR-12). The reviewer starts with a fresh context, works in a throwaway checkout where nothing it writes is kept and it can't push (HR-17), and never sees the implementer's reasoning or transcript. Its inputs are listed in HR-17. It checks at least: every test vector has a test whose expected values come from the spec; no rule in the specs is broken (requirements, invariants, ST rules, glossary terms, decisions); nothing was built that the story didn't ask for; no harness file was changed without being called out; `pnpm-lock.yaml` changed only as HR-9.6 allows.
 - **HR-6 Bounds.** At most 3 CI-fix attempts and 2 review rounds per story, and a turn limit on every agent run (set with the runners, `OQ-6`). A review round is one review (HR-17) and, when it requests changes, the implementer's fixes to it; if the second review doesn't approve, there is no third round of fixes. Past a bound, the story goes to Needs you with a summary (HR-4). The numbers are tuned from run records (`OQ-7`).
 - **HR-7 Human touchpoints.** The owner takes part at exactly three points: marking a story Ready, answering in Needs you, and merging. During Phase 0 (HR-8) a fourth is added: approving the implementer's plan before it writes code.
@@ -111,21 +111,21 @@ How a story becomes merged code: who does each step (you, the orchestrator, the 
   - **HR-15.3 Harness files.** It changes harness files only as its story's Harness changes section allows (HR-9.7). Harness files are: `AGENTS.md` and `CLAUDE.md`; `.claude/`, `.codex/` and `.agents/`; `.github/`; `tools/`; `.oxlintrc.json`, `.prettierrc.json` and `.prettierignore`; every `tsconfig*.json`, at the root and in each app and package (they hold ST-27's per-package types); `vitest.config.ts`; the root `package.json`, `pnpm-workspace.yaml` and `.nvmrc`; `docker-compose.yml`; the role instructions; and the harness config file (HR-13).
   - **HR-15.4 Enforcement.** Hooks enforce HR-15.2 and HR-15.3 (`OQ-3`), and the reviewer checks them (HR-5).
 - **HR-16 Implementer done.** The implementer is done when every in-scope test vector is a passing test named after its vector, no test is skipped or marked todo, `pnpm check` passes, and the work is committed on the branch. Every run ends with a handoff matching a JSON schema (`--json-schema`):
-  - `status`: `done`, `needs_owner` or `gave_up`;
+  - `status`: `done`, `needsOwner` or `gaveUp`;
   - the requirement IDs implemented;
   - each in-scope test vector and the test that covers it;
   - anything not done;
-  - questions for the owner (with `needs_owner`);
+  - questions for the owner (with `needsOwner`);
   - the PR description (HR-3.6).
 - **HR-17 Reviewer sandbox.** Every review runs in a new worktree at the PR's head commit, with dependencies installed by the orchestrator as in HR-3.2, in Codex's `workspace-write` sandbox with no network, and with `--ephemeral` so the session isn't saved. The reviewer may write scratch tests and run commands to show a failure. Nothing it writes is kept: the worktree is removed after the review. It has no credentials (HR-14). Its inputs are the story, the cited specs, `AGENTS.md`, its role instructions, the diff against the merge base, the PR description and the CI result. From round 2, also the previous round's findings and the implementer's replies, so it can check each one; it still starts a new session.
 - **HR-18 Verdict.** The reviewer returns JSON matching a schema (`--output-schema`):
-  - `verdict`: `approve`, `changes_requested`, or `needs_owner` (a gap in the spec, or a harness change the story should have allowed but didn't);
+  - `verdict`: `approve`, `changesRequested`, or `needsOwner` (a gap in the spec, or a harness change the story should have allowed but didn't);
   - `findings`, each with `severity` (`blocking` or `nit`), `rule` (a requirement ID, test vector, ST or HR rule, glossary term or decision), `file`, `line`, `explanation` and `evidence`;
-  - `vector_coverage`: each in-scope test vector and the test that covers it, or `missing`;
-  - `out_of_scope` and `harness_changes`: anything built or changed that the story didn't ask for.
+  - `vectorCoverage`: each in-scope test vector and the test that covers it, or `missing`;
+  - `outOfScope` and `harnessChanges`: anything built or changed that the story didn't ask for.
 
   A blocking finding cites a rule or shows a concrete failure (a failing scratch test, a command's output). Style is never blocking: Prettier and Oxlint own it. A harness change the story didn't allow is a blocking finding (rule HR-9.7), fixed by reverting it. The reviewer never asks for work outside the story; it may suggest a follow-up. `approve` may carry nits, and nits alone never start another round. The orchestrator posts the verdict as a PR review. It is advice: the ruleset requires no approvals, and the owner merges (ST-23).
-- **HR-19 Sessions.** CI fixes and review fixes resume the implementer's session (`claude -p --resume <session_id>`), so it keeps what it learned about the code; the orchestrator keeps the session ID in the run record (HR-2). The reviewer always starts a new session (HR-17).
+- **HR-19 Sessions.** CI fixes and review fixes resume the implementer's session (`claude -p --resume <sessionId>`), so it keeps what it learned about the code; the orchestrator keeps the session ID in the run record (HR-2). The reviewer always starts a new session (HR-17).
 
 ## Open questions
 

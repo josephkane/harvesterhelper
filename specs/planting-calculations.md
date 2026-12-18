@@ -10,28 +10,28 @@ Rows, plant counts, seed counts and tray counts for a planting. Same constraints
 
 ## Layout of plants
 
-- **PC-1 Rows.** `rows = planting.rows` if overridden, else `floor(bed.width / between_row_spacing)`, minimum 1.
-- **PC-2 Spots per row.** `floor(segment_length / in_row_spacing)`. A result of 0 is a validation error ("segment shorter than spacing").
-- **PC-3 Spots.** `rows × spots_per_row`.
+- **PC-1 Rows.** `rows = planting.rows` if overridden, else `floor(bed.width / betweenRowSpacing)`, minimum 1.
+- **PC-2 Spots per row.** `floor(segmentLength / inRowSpacing)`. A result of 0 is a validation error ("segment shorter than spacing").
+- **PC-3 Spots.** `rows × spotsPerRow`.
 
 Every input here except the bed's dimensions is the planting's own value: spacing, seeding values and germination rate copied from its variety, loss buffer and tray size copied from its farm (D-16, D-19, D-20, D-22).
 
 ## Direct sow
 
-- **PC-4** `seeds = ceil(spots × seeds_per_spot × (1 + oversow_pct / 100))`. `seeds_per_spot` is an integer ≥ 1; `oversow_pct` is 0–200, default 0.
-- **PC-4.1** The UI offers "Match germination", which sets `oversow_pct = round((1 / g − 1) × 100)` (g 0.80 → 25%).
-- **PC-5** `expected_stand = floor(spots × (1 − (1 − g)^e))`, where *g* is the germination rate (PC-10) and `e = seeds_per_spot × (1 + oversow_pct / 100)`. Oversowing raises the stand but never guarantees every spot.
+- **PC-4** `seeds = ceil(spots × seedsPerSpot × (1 + oversowPct / 100))`. `seedsPerSpot` is an integer ≥ 1; `oversowPct` is 0–200, default 0.
+- **PC-4.1** The UI offers "Match germination", which sets `oversowPct = round((1 / g − 1) × 100)` (g 0.80 → 25%).
+- **PC-5** `expectedStand = floor(spots × (1 − (1 − g)^e))`, where *g* is the germination rate (PC-10) and `e = seedsPerSpot × (1 + oversowPct / 100)`. Oversowing raises the stand but never guarantees every spot.
 
 ## Transplant
 
-- **PC-6** `units_needed = ceil(spots × (1 + loss_buffer))`. `loss_buffer` covers losses after germination (transplant shock, pests, culls). It's copied from the farm default (0.10) when the planting is created, and editable per planting.
-- **PC-7** `cell_success = 1 − (1 − g)^seeds_per_cell`: the chance a cell produces at least one seedling.
-- **PC-8** `cells = ceil(units_needed / cell_success)`; `seeds = cells × seeds_per_cell`; `trays = ceil(cells / tray_size)`. `tray_size` is copied from the farm default (72) when the planting is created, and editable per planting.
-- **PC-9** `plants = spots × plants_per_cell` (reported; multi-sown clumps count every plant).
+- **PC-6** `unitsNeeded = ceil(spots × (1 + lossBuffer))`. `lossBuffer` covers losses after germination (transplant shock, pests, culls). It's copied from the farm default (0.10) when the planting is created, and editable per planting.
+- **PC-7** `cellSuccess = 1 − (1 − g)^seedsPerCell`: the chance a cell produces at least one seedling.
+- **PC-8** `cells = ceil(unitsNeeded / cellSuccess)`; `seeds = cells × seedsPerCell`; `trays = ceil(cells / traySize)`. `traySize` is copied from the farm default (72) when the planting is created, and editable per planting.
+- **PC-9** `plants = spots × plantsPerCell` (reported; multi-sown clumps count every plant).
 
 ## Germination
 
-- **PC-10 Germination rate *g*.** The planting's own `germination_rate`, copied from its variety when the planting is created and editable per planting (D-16, D-20). `0 < g ≤ 1`; anything else is a validation error.
+- **PC-10 Germination rate *g*.** The planting's own `germinationRate`, copied from its variety when the planting is created and editable per planting (D-16, D-20). `0 < g ≤ 1`; anything else is a validation error.
 - ~~**PC-11**~~ (removed: seed lots are Later, D-20)
 - ~~**PC-12**~~ (removed: reserved and consumed seed are Later, D-20)
 - ~~**PC-12.1**~~ (removed: as PC-12)
@@ -60,7 +60,7 @@ Verified by running code. Inputs are in display units; the math runs in meters.
 
 ## Open questions
 
-- ~~**OQ-1**~~ Resolved → PC-4, PC-4.1 (`oversow_pct`).
+- ~~**OQ-1**~~ Resolved → PC-4, PC-4.1 (`oversowPct`).
 - ~~**OQ-2**~~ Resolved → PC-12.1 (reserved seed is released). PC-12.1 since removed (D-20).
 - ~~**OQ-3**~~ Resolved → PC-12 (on hand, reserved, available). PC-12 since removed (D-20).
 - ~~**OQ-4**~~ Resolved → D-20: seed inventory (PC-11–13) removed; layout, sowing quantities and germination kept, with *g* from the planting (PC-10).

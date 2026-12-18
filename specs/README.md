@@ -47,7 +47,7 @@ Every field in `domain-model.md` has a **Purpose**, so that no field exists with
 - **MUST / SHOULD / MAY** carry their usual meaning.
 - **Test vectors** are tables of inputs and expected outputs. Each one becomes an automated test, and a story isn't done until its vectors pass.
 - **Open questions** list what's undecided. An agent that hits an open question stops and escalates; it doesn't guess.
-- **Timestamps.** Every entity has `created_at` and `updated_at`. They aren't listed or tagged in `domain-model.md`. A `created_by` field is added only where a feature reads it.
+- **Timestamps.** Every entity has `createdAt` and `updatedAt`. They aren't listed or tagged in `domain-model.md`. A `createdBy` field is added only where a feature reads it.
 - **Naming.** Engines are always named specifically: "date engine", never "engine" (glossary, ST-9). Support is "support", never "operator" (glossary).
 - Lengths are stored in **meters**; dates are **calendar dates with no time or timezone**.
 
