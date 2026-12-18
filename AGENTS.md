@@ -32,6 +32,6 @@ Harvester Helper: a farm planning web app for market gardeners and small tractor
 - **Capabilities, not roles (ST-5, SC-14).** Check permissions with `can(user, farm, capability)`. Only the roles module names roles.
 - **Thin handlers (ST-3, ST-6).** HTTP handlers validate, call domain code and return. Domain code and shared packages never import Hono.
 - **Lint rules are part of the spec.** Never weaken `.oxlintrc.json` or the lint self-test (`tools/lint-selftest`) to make a change pass; if a rule is wrong, stop and ask.
-- **Dependencies (ST-7).** Versions are pinned exactly in the catalog in `pnpm-workspace.yaml`. Don't add, remove or upgrade a dependency, or change `pnpm-lock.yaml`, unless the story is explicitly about dependencies.
+- **Dependencies (ST-7).** Versions are pinned exactly in the catalog in `pnpm-workspace.yaml`. Add only the catalog packages your story's Dependencies section names (HR-9.6); never add to the catalog, remove or upgrade a dependency unless the story is explicitly about dependencies. `pnpm-lock.yaml` changes only for those packages, or for the importer entry of a workspace package your story creates.
 - **Git (ST-23).** Work on a branch, open a PR, let CI run. Never push to `main`, never force-push a shared branch, never merge: a human merges.
 - **Secrets.** Never commit secrets or real `.env` files. This repository is public.
