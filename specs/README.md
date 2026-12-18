@@ -48,6 +48,7 @@ Every field in `domain-model.md` has a **Purpose**, so that no field exists with
 - **Test vectors** are tables of inputs and expected outputs. Each one becomes an automated test, and a story isn't done until its vectors pass.
 - **Open questions** list what's undecided. An agent that hits an open question stops and escalates; it doesn't guess.
 - **Timestamps.** Every entity has `createdAt` and `updatedAt`. They aren't listed or tagged in `domain-model.md`. A `createdBy` field is added only where a feature reads it.
+- **Names in code.** camelCase in these specs, in code and in API JSON; codes are UPPER_SNAKE; database columns are snake_case, made by Drizzle (ST-29).
 - **Naming.** Engines are always named specifically: "date engine", never "engine" (glossary, ST-9). Support is "support", never "operator" (glossary).
 - Lengths are stored in **meters**; dates are **calendar dates with no time or timezone**.
 
@@ -60,5 +61,5 @@ Every field in `domain-model.md` has a **Purpose**, so that no field exists with
 | date-engine | Draft v1 |
 | planting-calculations | Draft v1 (seed inventory removed, D-20) |
 | v1-scope | Draft v1; accounts invite-only (D-38); field photos on the Later list |
-| tech-stack | Stack and harness rules decided (D-31–D-44). OQ-9 to OQ-11 (vendors) deferred to the deployment story |
+| tech-stack | Stack and harness rules decided (D-31–D-44); names in code (D-49). OQ-9 to OQ-11 (vendors) deferred to the deployment story |
 | harness | Draft v1: loop shape, definition of ready and roles decided (D-45–D-47), consistency fixes (D-48); OQ-3 to OQ-7 are the remaining harness design topics |
