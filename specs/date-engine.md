@@ -29,6 +29,7 @@ inGround ──(DTM)──▶ harvestStart ──(harvestWindow)──▶ harves
 - **DE-2** Hardening happens inside the greenhouse period. It adds no time. `hardeningDays ≤ greenhouseDays`, otherwise the planting is invalid.
 - **DE-3** `harvestEnd = harvestStart + harvestWindowDays`. DTM, greenhouse days and harvest window must be ≥ 1; hardening days and prep days ≥ 0.
 - **DE-3.1 Bed prep.** `prepDays` reserves the bed before the in-ground date (e.g. discing and tarping for 2 weeks). Prep time is part of the planting's occupancy and appears on the calendar as a `prepStart` event. It's independent of greenhouse time: a transplant's greenhouse period and its bed prep can overlap.
+- **DE-3.2 Validation.** The date engine checks a planting's durations against DE-2 and DE-3 (whole days, the ranges, `hardeningDays ≤ greenhouseDays`) and reports every rule broken, not only the first. Other code (API schemas, forms) calls this check and never restates the rules. Frost dates and frost offsets are not checked here: they belong to the plot and crop and are checked where those are saved (INV-4).
 
 ## Anchors
 
@@ -115,6 +116,20 @@ Shared inputs: `seasonYear = 2027`, last spring frost **Apr 20**, first fall fro
 | 21 | From 2: user resets (DE-9), empty bed | auto / inGround | 03-02 | 03-30 | 04-06 | 06-10 | 07-01 | – (same as 1) |
 | 22 | From 10: user saves inGround 07-20, then resets (DE-9) | pinned / inGround, "after previous planting" | – | – | 07-02 | 09-10 | 09-24 | – (same as 10) |
 | 23 | From 9 (has an actual): user resets | – | – | – | – | – | – | rejected: reset isn't offered once a planting has actuals |
+| 24 | As 1, with prepDays 14 | auto / inGround | 03-02 | 03-30 | 04-06 (prepStart 03-23) | 06-10 | 07-01 | – (bed prep overlaps the greenhouse period, DE-3.1) |
+
+**DE-3.2 vectors** (validation). Each starts from vector 1's broccoli (greenhouse 35, hardening 7, DTM 65, harvest window 21, prep 0) and changes what the table says. Errors are compared as a set; their order is not specified.
+
+| # | Change | Result |
+|---|---|---|
+| 1 | hardeningDays 36 | invalid: `HARDENING_EXCEEDS_GREENHOUSE` |
+| 2 | hardeningDays 35 | valid: hardeningStart 03-02, the same day as seedStart; other dates as vector 1 |
+| 3 | hardeningDays 0 | valid: hardeningStart 04-06, the same day as inGround; other dates as vector 1 |
+| 4 | dtm 0 | invalid: `DURATION_INVALID` (`dtm`) |
+| 5 | harvestWindowDays 0 | invalid: `DURATION_INVALID` (`harvestWindowDays`) |
+| 6 | greenhouseDays 0 | invalid: `DURATION_INVALID` (`greenhouseDays`) and `HARDENING_EXCEEDS_GREENHOUSE` |
+| 7 | prepDays −1 | invalid: `DURATION_INVALID` (`prepDays`) |
+| 8 | dtm 65.5 | invalid: `DURATION_INVALID` (`dtm`): whole days only |
 
 ## Open questions
 
