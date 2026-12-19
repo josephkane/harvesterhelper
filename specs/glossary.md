@@ -26,7 +26,7 @@ Farm managers sometimes call themselves "operators"; the app never uses "operato
 |---|---|
 | **Plot** | A piece of land with frost dates and optional directions. Its physical arrangement lives in layouts. |
 | **Directions** | A plot's address or coordinates, used for a one-tap directions link. |
-| **Layout** | One version of a plot's physical arrangement (beds, and optionally a boundary, obstacles and an aerial photo), in effect from its `effective_from` date until the next layout's. |
+| **Layout** | One version of a plot's physical arrangement (beds, and optionally a boundary, obstacles and an aerial photo), in effect from its `effectiveFrom` date until the next layout's. |
 | **Map** | A layout drawn spatially: on an aerial photo, or on a blank canvas with a grid. Optional; planning works without it. |
 | **Aerial photo** | The image a layout's map is drawn on. Optional. |
 | **Calibration** | The mapping from photo pixels to meters, set by drawing one reference line of known length (optionally a second, on the other axis). |
@@ -60,11 +60,11 @@ Seed lot, inventory, lot usage and harvest log are not V1 terms (D-20, D-24).
 |---|---|
 | **Planting** | One variety, in one bed segment, over one date range. Holds its own copy of the variety's planning values and the farm's defaults. |
 | **Bed timeline** | A view with one row per bed and time running across; each planting is a bar over its occupancy. Works with or without a map. |
-| **Method** | `transplant` or `direct_sow`. |
+| **Method** | `transplant` or `directSow`. |
 | **Seeding tool** | Jang, paper pot, hand, etc. Farmers sometimes call this the "planting method"; in this app, **method** always means transplant vs. direct sow. |
 | **Irrigation method** | How a planting is watered: `drip`, `overhead`, `furrow`, `hand` or `none`. |
-| **Step** | A dated milestone in a planting's schedule: `prep_start`, `seed_start`, `hardening_start`, `in_ground`, `harvest_start`, `harvest_end`. Direct-sown plantings have no `seed_start` or `hardening_start`; `prep_start` exists only when prep days > 0. |
-| **Prep days** | Days the bed is reserved before the in-ground date (discing, tarping). Copied from the farm's `bed_turnover_days` when the planting is created; editable per planting. |
+| **Step** | A dated milestone in a planting's schedule: `prepStart`, `seedStart`, `hardeningStart`, `inGround`, `harvestStart`, `harvestEnd`. Direct-sown plantings have no `seedStart` or `hardeningStart`; `prepStart` exists only when prep days > 0. |
+| **Prep days** | Days the bed is reserved before the in-ground date (discing, tarping). Copied from the farm's `bedTurnoverDays` when the planting is created; editable per planting. |
 | **In-ground date** | The transplant date (transplant) or sowing date (direct sow). |
 | **Duration** | One of: greenhouse days, hardening days, DTM, harvest window days. |
 | **Greenhouse days** | Days from seed start to in-ground. Includes hardening. |
@@ -75,15 +75,15 @@ Seed lot, inventory, lot usage and harvest log are not V1 terms (D-20, D-24).
 | **Anchor** | The one step whose date all other steps are calculated from. |
 | **Auto** | Anchor mode: the anchor is the in-ground step, dated by the frost rule, and moves when frost dates change. |
 | **Pinned** | Anchor mode: the anchor date was set by the user (or placed after a previous planting) and doesn't follow frost dates. |
-| **Pin source** | Who set a pinned planting's date: `user` or `after_previous_planting`. Recorded automatically; the user never enters it. |
+| **Pin source** | Who set a pinned planting's date: `user` or `afterPreviousPlanting`. Recorded automatically; the user never enters it. |
 | **Preview** | Editing a planting's dates or durations shows the recalculated chain, warnings and conflicts live; nothing is stored or pinned until Save. |
 | **Reset to earliest date** | Return a planting to the app's own placement: Auto at the frost-rule date if the bed is free then, otherwise pinned after the previous planting. Not offered once a planting has actuals. |
 | **Actual** | The date a step really happened, recorded by a person. |
 | **Last spring frost / first fall frost** | The plot's frost dates. Entered by the user in V1. |
-| **Frost reference** | Which frost date a crop is timed from: `last_spring` (default) or `first_fall` (garlic). |
+| **Frost reference** | Which frost date a crop is timed from: `lastSpring` (default) or `firstFall` (garlic). |
 | **Frost offset** | Days relative to the reference frost that a crop goes in the ground, per method. Negative means before the frost date. |
 | **Frost-rule date** | Reference frost + frost offset. The in-ground date the frost rule gives. |
-| **Frost tolerance** | `hardy`, `half_hardy` or `tender`. |
+| **Frost tolerance** | `hardy`, `halfHardy` or `tender`. |
 | **Occupancy** | The space × time a planting holds: its bed segment, from prep start (= in-ground when there's no prep) to harvest end, or to its termination date. |
 | **Needs decision** | A planting where crew recorded an actual date against a pinned plan; someone with `planting.edit` must choose to keep the pin or shift. |
 | **Oversow** | Sowing extra seed in a direct-sown planting to make up for germination, as a percentage. |

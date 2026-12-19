@@ -75,7 +75,7 @@ Creating a farm (SC-11) needs no capability: any signed-in user may. New-farm in
 
 - Frost dates looked up from NOAA climate normals by location (a plot location field arrives with it, D-30).
 - **Seed inventory** (D-20): seed lots (per-packet germination, year, supplier, cost), seed usage tracking, importing varieties and seed lots from a farmer's order (CSV or pasted confirmation), and a season seed-order estimate (seed needed per variety across the plan).
-- **Harvest log** (D-24): record each harvest (date, quantity, unit) per planting. Enables yield comparison, e.g. between plantings that differ only in `irrigation_method`.
+- **Harvest log** (D-24): record each harvest (date, quantity, unit) per planting. Enables yield comparison, e.g. between plantings that differ only in `irrigationMethod`.
 - **Field photos** (D-39): photos taken in the field view and attached to events (e.g. in-ground, harvest) as a visual record. Fits the storage design: a new photo table registered with the storage sweep (ST-22). Needs its own work on phone-side resizing (tested on iOS) and upload retries on weak signal; the date a photo was taken may be worth reading from its metadata before it's stripped.
 - **Variety traits**: resistances and tolerances (disease, pest, drought), possibly as a shared vocabulary once a feature (e.g. weather data) can use them. In V1, farmers use variety notes.
 - **My day across farms** (D-30): one field view combining today's events from every farm the user belongs to. Needs INV-1 amended to allow combining across the requester's own memberships. In V1, users switch farms.
@@ -100,4 +100,4 @@ Creating a farm (SC-11) needs no capability: any signed-in user may. New-farm in
 ## Open questions
 
 - ~~**OQ-1**~~ Resolved → SC-14, SC-15 (crew can create tasks, can't terminate).
-- ~~**OQ-2**~~ Resolved → field-by-field pass done for every entity (domain-model). Seed lots removed from V1 (D-20); irrigation captured as `irrigation_method` on Planting (D-24), no irrigation fields on Bed (D-21).
+- ~~**OQ-2**~~ Resolved → field-by-field pass done for every entity (domain-model). Seed lots removed from V1 (D-20); irrigation captured as `irrigationMethod` on Planting (D-24), no irrigation fields on Bed (D-21).
