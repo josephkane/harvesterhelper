@@ -80,6 +80,8 @@ inGround ──(DTM)──▶ harvestStart ──(harvestWindow)──▶ harves
 
 Shared inputs: `seasonYear = 2027`, last spring frost **Apr 20**, first fall frost **Oct 15**. All plantings in vectors 10–13 and 22 occupy overlapping bed segments. Pinned plantings have `pinSource = user` unless the table says "after previous planting".
 
+"Created, empty bed" (vectors 1, 8, 15, and those built on them): with no other planting on the bed, the bed-earliest date is the frost-rule date (DE-10), so the planting is created Auto (DE-11). A story without DE-10 and DE-11 tests these vectors from an Auto anchor.
+
 **Varieties**
 
 | Variety | Method | Frost offset | Greenhouse | Hardening | DTM | Harvest window | Tolerance |
