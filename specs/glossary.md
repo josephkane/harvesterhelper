@@ -119,3 +119,37 @@ Seed lot, inventory, lot usage and harvest log are not V1 terms (D-20, D-24).
 | **Internal admin** | Later: screens for support to look up and correct data, with every change audit-logged. Not a farm role. |
 
 Name every engine specifically: **date engine**, never just "engine", in specs, code, package names and agent prompts. Later engines get their own names (e.g. notification engine) and their own glossary entries.
+
+## Harness and loop
+
+Words for how the app is built (`harness.md`), not for the app: they never appear in app code or UI copy. **Role** on its own always means the farm role defined under Organization; the implementer and the reviewer have **agent roles**.
+
+| Term | Meaning |
+|---|---|
+| **Owner** | The person who runs the project: marks stories Ready, answers in Needs you, and merges (HR-7). Not a farm role. |
+| **Harness** | Everything in and around the repository that keeps agents' work correct: instructions, checks, guards, skills and CI. |
+| **Loop** | The steps that turn a story into merged code (HR-3). |
+| **Story** | One unit of work in Shortcut: one branch, one worktree, one PR (HR-1). |
+| **Definition of ready** | What a story must have before it's marked Ready (HR-9). |
+| **Agent role** | A job an agent does in the loop: implementer or reviewer (HR-12). |
+| **Implementer** | The agent that writes a story's tests and code. |
+| **Reviewer** | The agent, from a different vendor, that checks a PR against its story and the specs. |
+| **Orchestrator** | What moves a story between steps: code, with no model. The owner, during Phase 0. |
+| **Role instructions** | The file that tells an agent role how to do its job, at the start of its brief (HR-32). |
+| **Loop run** | One story's trip through the loop, from pick-up to merged or dropped (HR-36). |
+| **Agent run** | One stretch of work by one agent within a loop run: the first implementation, a fix, a review (HR-36). |
+| **Brief** | Everything an agent is given at the start of an agent run. |
+| **Handoff** | The JSON the implementer ends an agent run with (HR-16). |
+| **Verdict** | The JSON the reviewer ends a review with (HR-18). |
+| **Finding** | One problem in a verdict: **blocking** (cites a rule or shows a failure) or a **nit** (never starts another round). The owner's findings (HR-3.10) are problems the owner found before merging. |
+| **Check-fix attempt** | One try at fixing a red CI run or a refused push (HR-6). |
+| **Review round** | One review and, when it requests changes, the fixes to it (HR-6). |
+| **Needs you** | The Shortcut state of a story waiting for the owner (HR-4). Not **needs decision**, which is about a planting. |
+| **Harness file** | A file only the owner, or a story that says so, may change (HR-15.3). |
+| **Allowance** | The harness files one story may change, as a file the guards read (HR-21). |
+| **Push check** | The git hook that judges every push (HR-20). |
+| **Skill** | A procedure an agent loads only when an agent run needs it (HR-27.3). |
+| **Run record** | The report on one loop run: how well the loop worked, not what it built (HR-36). |
+| **Runbook** | The steps the owner follows by hand to run the loop in Phase 0 (HR-8). |
+| **Smoke test** | The runbook's check that the guards, tools and models work before a story relies on them (HR-26). |
+| **Friction** | Anything in a loop run that slowed it down or needed the owner unexpectedly, noted in the run record (HR-38). |
