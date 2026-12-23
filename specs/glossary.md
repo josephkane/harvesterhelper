@@ -148,6 +148,7 @@ Words for how the app is built (`harness.md`), not for the app: they never appea
 | **Harness file** | A file only the owner, or a story that says so, may change (HR-15.3). |
 | **Allowance** | The harness files one story may change, as a file the guards read (HR-21). |
 | **Push check** | The git hook that judges every push (HR-20). |
+| **Edit guard** | The Claude Code hook that refuses an edit a story may not make, when the implementer tries it (HR-23). |
 | **Skill** | A procedure an agent loads only when an agent run needs it (HR-27.3). |
 | **Run record** | The report on one loop run: how well the loop worked, not what it built (HR-36). |
 | **Runbook** | The steps the owner follows by hand to run the loop in Phase 0 (HR-8). |
