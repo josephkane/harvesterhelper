@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "requirements",
+    "vectors",
+    "notDone",
+    "questions",
+    "replies",
+    "prDescription"
+  ],
+  "properties": {
+    "status": { "type": "string", "enum": ["done", "needsOwner", "gaveUp"] },
+    "requirements": {
+      "type": "array",
+      "description": "Requirement IDs implemented so far, e.g. DE-3.1.",
+      "items": { "type": "string" }
+    },
+    "vectors": {
+      "type": "array",
+      "description": "Every test vector in the story's Acceptance section that has a passing test.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vector", "file", "test"],
+        "properties": {
+          "vector": { "type": "string", "description": "As cited in the story, e.g. DE vector 6." },
+          "file": { "type": "string", "description": "Repository-relative path of the test file." },
+          "test": { "type": "string", "description": "The test's full name." }
+        }
+      }
+    },
+    "notDone": {
+      "type": "array",
+      "description": "Anything the story asks for that isn't done. Empty when status is done.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "reason"],
+        "properties": {
+          "item": {
+            "type": "string",
+            "description": "A requirement ID, test vector or part of the interface."
+          },
+          "reason": {
+            "type": "string",
+            "description": "What you tried and where it fails, or what it waits for."
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "description": "Decisions needed from the owner. At least one when status is needsOwner, otherwise empty.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["about", "question", "options", "recommendation"],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "The spec ID or story section that doesn't decide it."
+          },
+          "question": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "recommendation": { "type": "string", "description": "The option you'd pick, and why." }
+        }
+      }
+    },
+    "replies": {
+      "type": "array",
+      "description": "One per review finding you were sent. Empty on any other run.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding", "response", "explanation"],
+        "properties": {
+          "finding": { "type": "string", "description": "The finding's id." },
+          "response": { "type": "string", "enum": ["fixed", "disputed"] },
+          "explanation": {
+            "type": "string",
+            "description": "fixed: what changed. disputed: the rule that shows the finding is wrong."
+          }
+        }
+      }
+    },
+    "prDescription": {
+      "type": "string",
+      "description": "The pull request's description, in Markdown. Empty unless status is done."
+    }
+  }
+}

@@ -1,6 +1,6 @@
-# Agent instructions (v0)
+# Agent instructions
 
-For every coding agent working in this repository (Claude Code reads it through `CLAUDE.md`). This is a first version: the harness design session will expand it with hooks, skills and subagent roles. Keep it short; put detail in `specs/`.
+For every coding agent working in this repository (Claude Code reads this file through `CLAUDE.md`). If your prompt gives you an agent role, implementer or reviewer, its instructions add to these.
 
 ## What this is
 
@@ -8,22 +8,31 @@ Harvester Helper: a farm planning web app for market gardeners and small tractor
 
 ## The specs are the source of truth
 
-- Read `specs/README.md` first: it explains the IDs and conventions.
-- Before working on a story, read the specs it cites. Cite requirement IDs (`SC-`, `INV-`, `DE-`, `PC-`, `ST-`) in commits and PRs.
-- Use the words in `specs/glossary.md` exactly, in code, UI copy and prompts. The date engine is always "date engine", never "engine". Support is "support", never "operator".
-- `specs/decisions.md` says why things are the way they are. Don't propose changing a decision without new information.
-- If you hit an open question (`OQ-n`) or anything the specs don't decide, **stop and ask**. Don't guess.
-- Every field in the data model needs a purpose in `specs/domain-model.md` (see `specs/README.md`, Field purposes). Don't add a field without one.
-- A calculation's test vectors are its definition of done: each one becomes a test.
+`specs/README.md` explains the files, the IDs and the conventions. Read it first, then:
+
+- **Read whole:** `specs/glossary.md`, and each behavior spec your task cites (`date-engine.md`, `domain-model.md`, `planting-calculations.md`, `v1-scope.md`).
+- **Look up by ID, don't read whole:** `specs/decisions.md` (D-n), `specs/tech-stack.md` (ST-n) and `specs/harness.md` (HR-n). They're long. Search for the ID (`DE-5.1`, `ST-27`) and read that entry.
+
+Then follow these:
+
+- Use the glossary's words exactly, in code, UI copy and commit messages. The date engine is always "date engine", never "engine". Support is "support", never "operator".
+- Spell a name in code as the specs spell it: camelCase, with UPPER_SNAKE for codes (ST-29).
+- A test vector's expected values come from the spec, never from running the code. Each vector becomes a test named after it ("DE vector 6").
+- Every field in the data model has a purpose in `specs/domain-model.md`. Don't add a field without one.
+- A decision is reopened only with new information.
+
+## When the specs don't answer
+
+If you meet an open question (`OQ-n`), a contradiction, or anything the specs don't decide, stop and ask. Don't guess, and don't pick the likelier reading and carry on. Choices the specs leave to you on purpose, such as the internal shape of a package, are yours to make.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `pnpm install` | Install dependencies (Node version in `.nvmrc`; pnpm version in `package.json`) |
-| `pnpm check` | Everything CI runs: format check, lint, lint self-test, typecheck, tests. Run before every push |
-| `pnpm format` | Format the code with Prettier (Markdown is left as written) |
-| `pnpm test` | Vitest; every test runs twice, on native and on polyfilled Temporal (ST-11) |
+| `pnpm check` | What CI runs, along with a check that story branches leave `specs/` alone (HR-24): format check, lint, lint self-test, typecheck, tests |
+| `pnpm test` | Vitest; every test runs twice, on native and on polyfilled Temporal (ST-11). `pnpm test <path>` runs part of it |
+| `pnpm format` | Format the code with Prettier. Markdown is left as written (ST-28) |
+| `pnpm install` | Install dependencies |
 | `docker compose up -d` | Local Postgres 18 and Mailpit (ST-16) |
 
 ## Hard rules
@@ -31,7 +40,7 @@ Harvester Helper: a farm planning web app for market gardeners and small tractor
 - **Pure packages (ST-4).** `packages/date-engine` and `packages/planting-calculations` use no `Date`, clock (`Temporal.Now`), randomness or I/O. "Today" is passed in.
 - **Capabilities, not roles (ST-5, SC-14).** Check permissions with `can(user, farm, capability)`. Only the roles module names roles.
 - **Thin handlers (ST-3, ST-6).** HTTP handlers validate, call domain code and return. Domain code and shared packages never import Hono.
-- **Lint rules are part of the spec.** Never weaken `.oxlintrc.json` or the lint self-test (`tools/lint-selftest`) to make a change pass; if a rule is wrong, stop and ask.
-- **Dependencies (ST-7).** Versions are pinned exactly in the catalog in `pnpm-workspace.yaml`. Add only the catalog packages your story's Dependencies section names (HR-9.6); never add to the catalog, remove or upgrade a dependency unless the story is explicitly about dependencies. `pnpm-lock.yaml` changes only for those packages, or for the importer entry of a workspace package your story creates.
-- **Git (ST-23).** Work on a branch, open a PR, let CI run. Never push to `main`, never force-push a shared branch, never merge: a human merges.
+- **Dependencies (ST-7, HR-9.6).** Add only what the story's Dependencies section names, from the catalog in `pnpm-workspace.yaml`. Never add to the catalog, or upgrade or remove a dependency, unless that is the story.
+- **Harness files (HR-15.3).** Never change lint, type, test, CI or agent configuration to make a check pass. Change one only where the story's Harness changes section, or the owner, says to.
+- **Git (HR-14, ST-23).** Commit to the branch you're on. Don't push, open or merge a pull request, or switch branches, unless the owner asks for it in this session. Only the owner merges.
 - **Secrets.** Never commit secrets or real `.env` files. This repository is public.

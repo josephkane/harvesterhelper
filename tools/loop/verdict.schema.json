@@ -1,0 +1,100 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verdict",
+    "findings",
+    "vectorCoverage",
+    "outOfScope",
+    "harnessChanges",
+    "previousFindings",
+    "questions"
+  ],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["approve", "changesRequested", "needsOwner"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "rule", "file", "line", "explanation", "evidence"],
+        "properties": {
+          "id": { "type": "string", "description": "Round and number, e.g. r1-2." },
+          "severity": { "type": "string", "enum": ["blocking", "nit"] },
+          "rule": {
+            "type": ["string", "null"],
+            "description": "The requirement ID, test vector, ST or HR rule, glossary term or decision it breaks. Null when evidence shows a failure no rule names."
+          },
+          "file": { "type": "string" },
+          "line": {
+            "type": ["integer", "null"],
+            "description": "Null when it's about the whole file or something missing."
+          },
+          "explanation": {
+            "type": "string",
+            "description": "What's wrong and what right looks like."
+          },
+          "evidence": {
+            "type": "string",
+            "description": "The spec's words, or a command and its output."
+          }
+        }
+      }
+    },
+    "vectorCoverage": {
+      "type": "array",
+      "description": "Every test vector in the story's Acceptance section.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["vector", "test"],
+        "properties": {
+          "vector": { "type": "string" },
+          "test": { "type": "string", "description": "The test's file and name, or missing." }
+        }
+      }
+    },
+    "outOfScope": {
+      "type": "array",
+      "description": "Anything built that the story didn't ask for. Each is also a finding (rule HR-9.5).",
+      "items": { "type": "string" }
+    },
+    "harnessChanges": {
+      "type": "array",
+      "description": "Harness files changed that the story doesn't allow. Each is also a blocking finding (rule HR-9.7).",
+      "items": { "type": "string" }
+    },
+    "previousFindings": {
+      "type": "array",
+      "description": "From round 2, one per finding of the previous round. An unresolved one is also in findings, with its old id.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding", "resolved", "explanation"],
+        "properties": {
+          "finding": { "type": "string" },
+          "resolved": { "type": "boolean" },
+          "explanation": { "type": "string" }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "description": "Decisions needed from the owner. At least one when verdict is needsOwner, otherwise empty.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["about", "question", "options", "recommendation"],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "The spec ID or story section that doesn't decide it."
+          },
+          "question": { "type": "string" },
+          "options": { "type": "array", "items": { "type": "string" } },
+          "recommendation": { "type": "string", "description": "The option you'd pick, and why." }
+        }
+      }
+    }
+  }
+}
