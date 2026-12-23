@@ -56,10 +56,10 @@ Every field in `domain-model.md` has a **Purpose**, so that no field exists with
 
 | File | Status |
 |---|---|
-| glossary | Draft v1; support and new-farm invite added (D-38); harness and loop terms added (D-53, D-56) |
+| glossary | Draft v1; support and new-farm invite added (D-38); harness and loop terms added (D-53, D-56, D-57) |
 | domain-model | Draft v1; field pass complete for every entity; User mapped onto the auth library (D-34); invite rules and NewFarmInvite (D-37, D-38); photo replacement (INV-27) |
 | date-engine | Draft v1 |
 | planting-calculations | Draft v1 (seed inventory removed, D-20) |
 | v1-scope | Draft v1; accounts invite-only (D-38); field photos on the Later list |
 | tech-stack | Stack and harness rules decided (D-31–D-44); names in code (D-49). OQ-9 to OQ-11 (vendors) deferred to the deployment story |
-| harness | Draft v1: loop shape, definition of ready and agent roles decided (D-45–D-47), consistency fixes (D-48), guards (D-51), skills (D-52), role instructions and schemas (D-53), run records (D-54), models and Phase 0 plan (D-55), runbook and the gaps it showed (D-56); OQ-6 (orchestrator) and OQ-8 (model escalation) wait until after Phase 0 |
+| harness | Draft v1: loop shape, definition of ready and agent roles decided (D-45–D-47), consistency fixes (D-48), guards (D-51), skills (D-52), role instructions and schemas (D-53), run records (D-54), models and Phase 0 plan (D-55), runbook and the gaps it showed (D-56), the guards as built (D-57); OQ-6 (orchestrator) and OQ-8 (model escalation) wait until after Phase 0 |
